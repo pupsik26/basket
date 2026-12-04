@@ -1,0 +1,30 @@
+# PHP / Composer
+/vendor/
+
+# Yii2 runtime
+/runtime/
+*.log
+
+# Tests
+/.phpunit.result.cache
+/.phpunit.cache/
+/.phpstan-cache/
+/.php-cs-fixer.cache
+/tests/_output/
+/tests/_support/_generated/
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+
+# e2e
+/e2e/node_modules/
+/e2e/playwright-report/
+/e2e/test-results/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store

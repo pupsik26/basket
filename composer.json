@@ -1,0 +1,54 @@
+{
+    "name": "basket/cart-service",
+    "description": "Тестовое задание: сервис расчёта корзины магазина спортпита и мерча (Yii2 + PHP 8.2+ + Vue 3)",
+    "type": "project",
+    "license": "proprietary",
+    "keywords": ["yii2", "cart", "basket", "vue"],
+    "require": {
+        "php": ">=8.2",
+        "ext-ctype": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "yiisoft/yii2": "~2.0.50"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^1.12",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "App\\Tests\\": "tests/"
+        }
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "scripts": {
+        "serve": "php -S 127.0.0.1:8080 -t web web/router.php",
+        "test": "php vendor/bin/phpunit",
+        "test:unit": "php vendor/bin/phpunit --testsuite unit",
+        "test:api": "php vendor/bin/phpunit --testsuite api",
+        "stan": "php vendor/bin/phpstan analyse --memory-limit=512M",
+        "cs": "php vendor/bin/php-cs-fixer fix --dry-run --diff --allow-risky=yes",
+        "cs:fix": "php vendor/bin/php-cs-fixer fix --allow-risky=yes"
+    },
+    "config": {
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true
+        },
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "preferred-install": "dist"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
