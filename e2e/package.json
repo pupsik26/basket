@@ -1,0 +1,11 @@
+{
+    "name": "cart-e2e",
+    "private": true,
+    "description": "Playwright e2e-тесты для сервиса корзины",
+    "devDependencies": {
+        "@playwright/test": "1.65.2"
+    },
+    "scripts": {
+        "test": "playwright test"
+    }
+}
