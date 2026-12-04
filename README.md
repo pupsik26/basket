@@ -6,31 +6,61 @@
 
 Всё запускается через Docker — локальная установка PHP/Node не нужна.
 
-## Быстрый старт (Docker)
+## Запуск через Docker (make)
+
+Нужен только Docker Desktop (или Docker Engine + Docker Compose). Локальные PHP/Node не требуются — всё собирается и работает в контейнере.
+
+### Первый запуск
 
 ```bash
-# 1. Поднять приложение (фронт + API) на http://localhost:8080
-docker compose up -d --build
-
-# 2. Проверка
-curl http://localhost:8080/api/v1/health
+make up
 ```
 
-Образ собирается один раз (multi-stage): зависимости Composer → сборка Vue → php-fpm + nginx + supervisord в одном контейнере.
+Соберёт образ и поднимет приложение:
+- фронт (Vue) — http://localhost:8080
+- API — http://localhost:8080/api/v1/health
 
-Если установлен `make`, доступны те же команды короче: `make up`, `make test`, `make stan`, `make cs`, `make e2e`, `make down`.
+Первый `make up` идёт дольше (скачиваются зависимости Composer/npm), повторные запуски быстрые за счёт кеша слоёв.
 
-## Тесты и качество (всё внутри Docker)
+### Все команды
+
+| Команда | Что делает |
+|---|---|
+| `make up` | Собрать образ и запустить приложение (фронт + API) |
+| `make down` | Остановить и удалить контейнеры |
+| `make ps` | Показать статус контейнеров |
+| `make build` | Только собрать образ, без запуска |
+| `make test` | Все PHP-тесты (unit + контрактные API) внутри Docker |
+| `make test-unit` | Только unit-тесты |
+| `make test-api` | Только контрактные тесты API |
+| `make stan` | PHPStan — статический анализ |
+| `make cs` | PHP-CS-Fixer — проверка стиля (dry-run) |
+| `make e2e` | e2e Playwright внутри Docker (сам поднимает приложение и гоняет тесты) |
+
+`make test`, `make stan`, `make cs` при необходимости дособирают образ (`--build`, кешируется) и запускают инструмент в одноразовом контейнере — поэтому всегда проверяют актуальный код.
+
+### Если `make` недоступен (например, Windows)
+
+Те же команды напрямую через `docker compose`:
 
 ```bash
-docker compose run --rm app php vendor/bin/phpunit              # unit + контрактные тесты API
-docker compose run --rm app php vendor/bin/phpstan analyse --memory-limit=512M
-docker compose run --rm app php vendor/bin/php-cs-fixer fix --dry-run --diff --allow-risky=yes
+docker compose up -d --build                        # = make up
+docker compose down                                 # = make down
+docker compose ps                                   # = make ps
+docker compose build                                # = make build
 
-# e2e Playwright (сам поднимает приложение и гоняет тесты)
+docker compose run --build --rm app php vendor/bin/phpunit                        # = make test
+docker compose run --build --rm app php vendor/bin/phpunit --testsuite unit        # = make test-unit
+docker compose run --build --rm app php vendor/bin/phpunit --testsuite api         # = make test-api
+docker compose run --build --rm app php vendor/bin/phpstan analyse --memory-limit=512M            # = make stan
+docker compose run --build --rm app php vendor/bin/php-cs-fixer fix --dry-run --diff --allow-risky=yes   # = make cs
+
+# = make e2e (двумя командами)
 docker compose up -d --build
 docker compose --profile test run --rm e2e
 ```
+
+Образ multi-stage: Composer-зависимости → сборка Vue → php-fpm + nginx + supervisord в одном контейнере.
 
 ## Структура
 
