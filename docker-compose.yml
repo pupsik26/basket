@@ -1,0 +1,21 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      YII_DEBUG: "false"
+      YII_ENV: prod
+
+  e2e:
+    build:
+      context: ./e2e
+    profiles: ["test"]
+    depends_on:
+      - app
+    ipc: host
+    environment:
+      BASE_URL: http://host.docker.internal:8080
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: npx playwright test

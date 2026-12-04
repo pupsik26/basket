@@ -1,0 +1,12 @@
+.git
+.gitignore
+vendor
+frontend/node_modules
+frontend/dist
+runtime
+.phpstan-cache
+.phpunit.cache
+.phpunit.result.cache
+e2e
+Dockerfile
+docker-compose.yml
