@@ -1,0 +1,42 @@
+{
+    "entities": [
+        { "id": "e1", "name": "ООО СпортПит" },
+        { "id": "e2", "name": "ООО Мерч" }
+    ],
+    "categories": [
+        { "id": "c1", "name": "Питание", "parentId": null, "hidden": false },
+        { "id": "c2", "name": "Протеин", "parentId": "c1", "hidden": false },
+        { "id": "c3", "name": "Гейнер", "parentId": "c1", "hidden": false },
+        { "id": "c4", "name": "Одежда", "parentId": null, "hidden": false },
+        { "id": "c5", "name": "Аксессуары", "parentId": null, "hidden": true }
+    ],
+    "products": [
+        { "id": "p1", "name": "Протеин 1 кг", "priceRub": 1999, "entityId": "e1", "categoryIds": ["c2"] },
+        { "id": "p2", "name": "Протеин 2 кг", "priceRub": 3799, "entityId": "e1", "categoryIds": ["c2"] },
+        { "id": "p3", "name": "Гейнер 3 кг", "priceRub": 3299, "entityId": "e1", "categoryIds": ["c3"] },
+        { "id": "p4", "name": "Креатин 300 г", "priceRub": 999, "entityId": "e1", "categoryIds": ["c1"] },
+        { "id": "p5", "name": "Худи с логотипом", "priceRub": 2999, "entityId": "e2", "categoryIds": ["c4"] },
+        { "id": "p6", "name": "Футболка", "priceRub": 1499, "entityId": "e2", "categoryIds": ["c4"] },
+        { "id": "p7", "name": "Шейкер", "priceRub": 499, "entityId": "e1", "categoryIds": ["c5"] },
+        { "id": "p_gift", "name": "Шейкер в подарок", "priceRub": 599, "entityId": "e1", "categoryIds": [] }
+    ],
+    "categoryPromos": [
+        { "id": "cp1", "categoryId": "c1", "percent": 10, "from": "2026-12-01", "to": "2026-12-31" },
+        { "id": "cp2", "categoryId": "c2", "percent": 15, "from": "2026-12-01", "to": "2026-12-31" },
+        { "id": "cp3", "categoryId": "c5", "percent": 20, "from": "2026-12-01", "to": "2026-12-31" }
+    ],
+    "promoCodes": [
+        { "id": "pc1", "code": "SPORT10", "percent": 10, "from": "2026-12-01", "to": "2026-12-31", "minOrderRub": 3000 },
+        { "id": "pc2", "code": "SALE5", "percent": 5, "from": "2026-12-01", "to": "2026-12-31", "minOrderRub": null }
+    ],
+    "delivery": {
+        "methods": [
+            { "id": "standard", "name": "Стандартная", "priceRub": 300, "freeThresholdRub": 5000 },
+            { "id": "express", "name": "Экспресс", "priceRub": 600, "freeThresholdRub": null }
+        ]
+    },
+    "gift": {
+        "productId": "p_gift",
+        "thresholdRub": 6000
+    }
+}
